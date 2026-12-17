@@ -29,11 +29,43 @@ button:disabled{opacity:.5;cursor:not-allowed}
 body.hide-py .py{display:none}
 body.hide-tr .tr{display:none}
 
-.hdr{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 14px;gap:8px;flex-wrap:wrap}
-.hdr h1{font-size:1.15rem;font-weight:800;display:flex;align-items:center;gap:6px}
-.hdr .streak{background:var(--card);border:1px solid var(--border);padding:4px 10px;border-radius:20px;font-size:.78rem;font-weight:700;display:flex;align-items:center;gap:4px}
-.hdr .ico-btn{width:38px;height:38px;border-radius:12px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:.2s}
+/* Header */
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 2px 16px;gap:10px;flex-wrap:wrap}
+.hdr .row{gap:6px;align-items:center}
+.hdr .streak{background:var(--card);border:1px solid var(--border);padding:4px 10px;border-radius:20px;font-size:.75rem;font-weight:700;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.hdr .ico-btn{width:36px;height:36px;border-radius:12px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.05rem;transition:.2s}
 .hdr .ico-btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+
+/* Brand title */
+.brand{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:9px 18px;border-radius:16px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,.30), transparent 45%),
+    linear-gradient(135deg,#991b1b 0%,#dc2626 42%,#f59e0b 100%);
+  border:1.5px solid #fbbf24;
+  box-shadow:0 4px 0 #7f1d1d,0 7px 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.4);
+  position:relative;white-space:nowrap;
+}
+.brand::after{content:"";position:absolute;inset:3px;border-radius:12px;border:1px solid rgba(253,224,71,.45);pointer-events:none}
+.brand-text{
+  font-size:1.55rem;font-weight:900;letter-spacing:.6px;line-height:1.1;
+  color:#ffe066;
+  text-shadow:
+    0 1px 0 #b45309,
+    0 2px 0 #92400e,
+    0 3px 0 #78350f,
+    0 4px 0 #5a2a08,
+    0 6px 10px rgba(0,0,0,.55),
+    0 0 14px rgba(253,224,71,.55);
+  -webkit-text-stroke:.4px rgba(255,248,200,.85);
+}
+@media(max-width:520px){
+  .hdr{flex-direction:column;align-items:center;gap:8px}
+  .hdr .row{justify-content:center;width:100%}
+  .brand{padding:8px 16px}
+  .brand-text{font-size:1.5rem}
+}
 
 .avatar,.avatar-btn{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:1rem;border:none;cursor:pointer;flex-shrink:0}
 .avatar-btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
@@ -85,7 +117,9 @@ ul.rules{padding-left:18px;margin:6px 0}
 ul.rules li{margin-bottom:5px;font-size:.9rem}
 ul.rules.traps li{color:var(--err);font-weight:500}
 
-.ex-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+/* Exercises */
+.ex-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px}
+.ex-header .row{gap:6px;align-items:center}
 .badge{background:var(--primary);color:#fff;padding:3px 10px;border-radius:20px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
 .diff{color:var(--warn);font-size:.9rem;letter-spacing:1px}
 .ex-q{font-size:1.05rem;font-weight:600;margin-bottom:14px;line-height:1.5}
@@ -95,13 +129,20 @@ ul.rules.traps li{color:var(--err);font-weight:500}
 .opt:hover:not(:disabled){border-color:var(--primary);transform:translateX(2px)}
 .opt.correct{border-color:var(--ok);background:#dcfce7;color:#14532d}
 .opt.wrong{border-color:var(--err);background:#fee2e2;color:#7f1d1d}
+.opt:disabled{opacity:1}
+.opt.hinted{opacity:.35;text-decoration:line-through;border-style:dashed;pointer-events:none}
+.opt.hinted:disabled{opacity:.35}
 [data-theme="dark"] .opt.correct{background:#14532d;color:#dcfce7}
 [data-theme="dark"] .opt.wrong{background:#7f1d1d;color:#fee2e2}
+
+.ex-pinyin-box{font-size:.85rem;color:var(--muted);font-style:italic;margin-bottom:10px;padding:6px 8px;background:var(--bg);border-radius:8px;border:1px dashed var(--border)}
+.hint-box{margin:8px 0;padding:8px 10px;border-radius:10px;background:#fef9c3;border:1px solid #fde047;font-size:.85rem;color:#713f12}
+[data-theme="dark"] .hint-box{background:#422006;border-color:#a16207;color:#fef3c7}
 
 .order-sentence{min-height:56px;border:2px dashed var(--border);border-radius:12px;padding:10px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--bg)}
 .order-pool{display:flex;flex-wrap:wrap;gap:8px}
 .word{padding:10px 14px;border-radius:10px;background:var(--card);border:2px solid var(--border);font-size:1rem;font-weight:600;transition:.15s}
-.word:hover{border-color:var(--primary)}
+.word:hover:not(:disabled){border-color:var(--primary)}
 .word.used{opacity:.35;pointer-events:none}
 
 .match-area{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
@@ -172,11 +213,9 @@ input[type="text"],input[type="email"],select{font-family:inherit}
 .grow{flex:1}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 
-/* XP */
 .xp-bar{height:8px;background:var(--border);border-radius:4px;overflow:hidden;margin-top:6px}
 .xp-bar > i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#f97316);border-radius:4px;transition:width .4s}
 
-/* Quick actions */
 .qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .qa-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px 10px;border-radius:12px;border:1px solid var(--border);background:var(--card);font-weight:700;font-size:.85rem;transition:.15s;text-align:center}
 .qa-btn:hover{transform:translateY(-1px);box-shadow:var(--shadow);border-color:var(--primary)}
@@ -186,27 +225,26 @@ input[type="text"],input[type="email"],select{font-family:inherit}
 [data-theme="dark"] .qa-adaptive{background:linear-gradient(135deg,#4c1d95,#5b21b6);color:#e9d5ff;border-color:#7c3aed}
 [data-theme="dark"] .qa-listen{background:linear-gradient(135deg,#155e75,#0e7490);color:#cffafe;border-color:#06b6d4}
 
-/* Author footer */
+/* Author footer — reduced and discreet */
 .author-footer{
   text-align:center;
-  padding:26px 16px 20px;
-  margin-top:24px;
+  padding:18px 12px 14px;
+  margin-top:20px;
   border-top:1px solid var(--border);
-  line-height:1.55;
+  line-height:1.45;
   font-family:Helvetica,Arial,sans-serif;
 }
-.author-footer .af-line{color:#5a6473;font-size:16px}
-.author-footer .af-brand{color:#e07b18;font-weight:800;font-size:21px;margin:6px 0;letter-spacing:.2px}
-.author-footer .af-prof{color:#4b5563;font-weight:700;font-size:17px;margin:4px 0}
-.author-footer .af-telf{color:#5a6473;font-size:16px;margin:4px 0}
-.author-footer .af-email{color:#0891b2;font-size:16px;margin-top:4px}
+.author-footer .af-line{color:#5a6473;font-size:11px}
+.author-footer .af-brand{color:#e07b18;font-weight:800;font-size:13.5px;margin:4px 0;letter-spacing:.1px}
+.author-footer .af-prof{color:#4b5563;font-weight:700;font-size:11.5px;margin:2px 0}
+.author-footer .af-telf{color:#5a6473;font-size:11px;margin:2px 0}
+.author-footer .af-email{color:#0891b2;font-size:11px;margin-top:2px}
 [data-theme="dark"] .author-footer .af-line{color:#94a3b8}
 [data-theme="dark"] .author-footer .af-brand{color:#fb923c}
 [data-theme="dark"] .author-footer .af-prof{color:#cbd5e1}
 [data-theme="dark"] .author-footer .af-telf{color:#94a3b8}
 [data-theme="dark"] .author-footer .af-email{color:#22d3ee}
 
-/* Chart / Heatmap */
 .chart-wrap{width:100%;overflow-x:auto}
 .chart-wrap svg{display:block;width:100%;height:auto}
 .legend{display:flex;align-items:center;justify-content:center;gap:6px;font-size:.7rem;color:var(--muted);margin-top:6px}
@@ -514,7 +552,7 @@ error('m12-12','¿Dónde está el error? 我想在你。',['我','想','在','�
 ];
 
 /* ============================================================
-   REFERENCE SHEET — 28 preposiciones (mejora 14)
+   REFERENCE SHEET — 28 preposiciones
    ============================================================ */
 const PREP_REFERENCE=[
 {category:'Locación',color:'#2563eb',icon:'📍',items:[
@@ -557,7 +595,7 @@ const PREP_REFERENCE=[
 ];
 
 /* ============================================================
-   Generador combinatorio
+   Generador combinatorio + modo escucha
    ============================================================ */
 const PYS={'我':'Wǒ','他':'Tā','她':'Tā','我们':'Wǒmen','小明':'Xiǎomíng','老师':'Lǎoshī','家':'jiā','学校':'xuéxiào','图书馆':'túshūguǎn','公园':'gōngyuán','房间':'fángjiān','教室':'jiàoshì','公司':'gōngsī','超市':'chāoshì','看书':'kànshū','学习':'xuéxí','吃饭':'chīfàn','工作':'gōngzuò','玩':'wán','写字':'xiězì','休息':'xiūxi','在':'zài','到':'dào','给':'gěi','用':'yòng','跟':'gēn','和':'hé','向':'xiàng','往':'wǎng','朝':'cháo','从':'cóng','离':'lí','比':'bǐ','对':'duì','为':'wèi','替':'tì','为了':'wèile','因为':'yīnwèi','通过':'tōngguò','根据':'gēnjù','被':'bèi','除了':'chúle','书':'shū','筷子':'kuàizi','中国':'Zhōngguó','北京':'Běijīng','朋友':'péngyou','电话':'diànhuà'};
 const TRS={'我':'yo','他':'él','她':'ella','我们':'nosotros','小明':'Xiaoming','老师':'profesor','家':'casa','学校':'escuela','图书馆':'biblioteca','公园':'parque','房间':'habitación','教室':'aula','公司':'empresa','超市':'supermercado','看书':'leer','学习':'estudiar','吃饭':'comer','工作':'trabajar','玩':'jugar','写字':'escribir','休息':'descansar','在':'en','到':'a','给':'para','用':'con','跟':'con','和':'con','向':'hacia','往':'hacia','朝':'hacia','从':'desde','离':'de','比':'que','对':'hacia','为':'por','替':'en lugar de','为了':'para','因为':'por','通过':'mediante','根据':'según','被':'por','除了':'excepto','书':'libro','筷子':'palillos','中国':'China','北京':'Pekín','朋友':'amigo','电话':'teléfono'};
@@ -570,7 +608,6 @@ function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderZh(text){return Array.from(text).map(ch=>`<span class="ch">${escapeHtml(ch)}</span>`).join('')}
 
-/* ===== TONE COLORING (mejora 5) ===== */
 function colorPinyin(text){
   if(!text) return '';
   const toneMap={'ā':1,'ē':1,'ī':1,'ō':1,'ū':1,'ǖ':1,'á':2,'é':2,'í':2,'ó':2,'ú':2,'ǘ':2,'ǎ':3,'ě':3,'ǐ':3,'ǒ':3,'ǔ':3,'ǚ':3,'à':4,'è':4,'ì':4,'ò':4,'ù':4,'ǜ':4};
@@ -661,8 +698,6 @@ function generateForModule(mid){
   if(!keys) return null;
   return TEMPLATES[pick(keys)]();
 }
-
-/* ===== LISTEN EXERCISES (mejora 7) ===== */
 function generateListenExercises(count=10){
   const pool=[];
   MODULES.forEach(m=>{
@@ -703,13 +738,16 @@ let state=null;
 let availableVoices=[];
 let obStep=0;
 let statsChartDays=7;
+let autoNextTimer=null;
+let lastAutoPlayExId=null;
+let audioCtx=null;
 
 function defaultState(){
   return {view:'dashboard',currentModule:null,practice:null,exam:null,review:null,
     profile:{name:'Invitado',email:''},
-    settings:{pinyin:true,translation:true,dark:false,timer:false,rate:0.85,voiceURI:null},
+    settings:{pinyin:true,translation:true,dark:false,timer:false,rate:0.85,voiceURI:null,sound:true,autoAdvance:true},
     progress:{totalAttempts:0,totalCorrect:0,streak:0,bestStreak:0,
-      xp:0,srs:{},dailyStats:{},
+      xp:0,srs:{},dailyStats:{},exRegistry:{},
       modules:{},errors:[],badges:[],exams:[],onboarded:false}};
 }
 function defaultProfile(name='Invitado',email=''){
@@ -718,9 +756,15 @@ function defaultProfile(name='Invitado',email=''){
   return s;
 }
 function ensureProgress(p){
+  if(!p) p={};
   if(typeof p.xp!=='number') p.xp=0;
   if(!p.srs) p.srs={};
   if(!p.dailyStats) p.dailyStats={};
+  if(!p.exRegistry) p.exRegistry={};
+  if(!p.modules) p.modules={};
+  if(!p.errors) p.errors=[];
+  if(!p.badges) p.badges=[];
+  if(!p.exams) p.exams=[];
   return p;
 }
 function loadAppData(){
@@ -748,7 +792,7 @@ function loadAppData(){
   const cur=appData.profiles[appData.currentProfileId];
   const def=defaultProfile(cur.profile?.name,cur.profile?.email);
   cur.settings=Object.assign(def.settings,cur.settings||{});
-  cur.progress=ensureProgress(Object.assign(def.progress,cur.progress||{}));
+  cur.progress=ensureProgress(Object.assign({},def.progress,cur.progress||{}));
   if(!cur.profile) cur.profile={name:'Invitado',email:''};
   state=cur;
   state.view='dashboard';
@@ -758,7 +802,7 @@ function loadCurrentProfile(){
   const cur=appData.profiles[appData.currentProfileId];
   const def=defaultProfile(cur.profile?.name,cur.profile?.email);
   cur.settings=Object.assign(def.settings,cur.settings||{});
-  cur.progress=ensureProgress(Object.assign(def.progress,cur.progress||{}));
+  cur.progress=ensureProgress(Object.assign({},def.progress,cur.progress||{}));
   if(!cur.profile) cur.profile={name:'Invitado',email:''};
   state=cur;
   state.view='dashboard';
@@ -779,11 +823,40 @@ function modMastery(mid){
   const p=modProgress(mid);
   return Math.min(100,Math.round((p.correct/Math.max(1,mod.exercises.length))*100));
 }
+function registerExercise(ex){
+  if(!ex) return;
+  if(MODULES.some(m=>m.exercises.some(e=>e.id===ex.id))) return;
+  if(!state.progress.exRegistry) state.progress.exRegistry={};
+  if(!state.progress.exRegistry[ex.id]){
+    state.progress.exRegistry[ex.id]=ex;
+    pruneRegistry();
+  }
+}
+function pruneRegistry(){
+  const reg=state.progress.exRegistry||{};
+  const keys=Object.keys(reg);
+  if(keys.length>600){
+    keys.slice(0,keys.length-500).forEach(k=>delete reg[k]);
+  }
+}
 function getExerciseById(id){
-  for(const m of MODULES){const ex=m.exercises.find(e=>e.id===id);if(ex)return{ex,mod:m}}
+  for(const m of MODULES){
+    const ex=m.exercises.find(e=>e.id===id);
+    if(ex) return {ex,mod:m};
+  }
+  if(state.progress.exRegistry && state.progress.exRegistry[id]){
+    const ex=state.progress.exRegistry[id];
+    const mod=ex.modId?MODULES.find(m=>m.id===ex.modId):null;
+    return {ex,mod:mod||null};
+  }
+  const err=(state.progress.errors||[]).find(e=>e.exId===id);
+  if(err && err.ex){
+    const ex=err.ex;
+    const mod=ex.modId?MODULES.find(m=>m.id===ex.modId):null;
+    return {ex,mod:mod||null};
+  }
   return null;
 }
-function allExercises(){const out=[];MODULES.forEach(m=>m.exercises.forEach(e=>out.push({ex:e,mod:m})));return out}
 const $=s=>document.querySelector(s);
 const $$=s=>Array.from(document.querySelectorAll(s));
 
@@ -794,7 +867,7 @@ function avatarColorFor(prof){
   return `hsl(${Math.abs(hash)%360},65%,45%)`;
 }
 
-/* ===== XP / LEVEL (mejora 17) ===== */
+/* ===== XP / LEVEL ===== */
 function getXPForLevel(level){return Math.round((level-1)*level/2)*100}
 function getXPProgress(){
   const xp=state.progress.xp||0;
@@ -812,7 +885,7 @@ function addXP(amount){
   if(after>before) toast(`🎉 ¡Nivel ${after}!`);
 }
 
-/* ===== DAILY STATS (mejora 11, 12) ===== */
+/* ===== DAILY STATS ===== */
 function toDateKey(d){
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 }
@@ -824,7 +897,7 @@ function recordDailyStat(correct){
   if(correct) state.progress.dailyStats[today].correct++;
 }
 
-/* ===== SRS SM-2 (mejora 1) ===== */
+/* ===== SRS SM-2 ===== */
 function updateSRS(exId,correct){
   if(!state.progress.srs) state.progress.srs={};
   let card=state.progress.srs[exId];
@@ -835,25 +908,64 @@ function updateSRS(exId,correct){
     card.reps++;
     if(card.reps===1) card.interval=1;
     else if(card.reps===2) card.interval=6;
-    else card.interval=Math.round(card.interval*card.ease);
+    else card.interval=Math.max(1,Math.round(card.interval*card.ease));
+    card.due=Date.now()+card.interval*24*60*60*1000;
   } else {
     card.reps=0;
-    card.interval=1;
+    card.interval=0;
+    card.due=Date.now()+10*60*1000; // vuelve a los 10 minutos
   }
   card.last=Date.now();
-  card.due=Date.now()+card.interval*24*60*60*1000;
   state.progress.srs[exId]=card;
 }
 function getDueExercises(){
   const now=Date.now();
   const due=[];
   Object.entries(state.progress.srs||{}).forEach(([id,card])=>{
-    if(card.due<=now && card.reps>0){
+    if(card.due<=now){
       const found=getExerciseById(id);
       if(found) due.push(found.ex);
     }
   });
   return due;
+}
+
+/* ===== AUDIO FEEDBACK ===== */
+function getAudioCtx(){
+  try{
+    if(!audioCtx){
+      const AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC) return null;
+      audioCtx=new AC();
+    }
+    if(audioCtx.state==='suspended') audioCtx.resume();
+    return audioCtx;
+  }catch(e){return null}
+}
+function playToneSeq(seq,type='sine',vol=0.08){
+  const ctx=getAudioCtx(); if(!ctx) return;
+  try{
+    let t=ctx.currentTime;
+    seq.forEach(({f,dur,gap})=>{
+      const osc=ctx.createOscillator();
+      const gain=ctx.createGain();
+      osc.type=type; osc.frequency.value=f;
+      gain.gain.setValueAtTime(0.0001,t);
+      gain.gain.exponentialRampToValueAtTime(vol,t+0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(t); osc.stop(t+dur+0.02);
+      t+=dur+(gap||0.03);
+    });
+  }catch(e){}
+}
+function playFeedbackSound(correct){
+  if(!state.settings.sound) return;
+  if(correct){
+    playToneSeq([{f:784,dur:0.09,gap:0.02},{f:1046,dur:0.13,gap:0.02}],'sine',0.09);
+  } else {
+    playToneSeq([{f:220,dur:0.13,gap:0.02},{f:165,dur:0.18,gap:0.02}],'square',0.05);
+  }
 }
 
 /* ===== SPEECH ===== */
@@ -930,11 +1042,33 @@ function speak(text,containerEl,btnEl){
 function toast(msg){
   const t=document.createElement('div');
   t.textContent=msg;
-  t.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 18px;border-radius:20px;font-size:.85rem;font-weight:600;z-index:999;box-shadow:0 4px 12px rgba(0,0,0,.3);animation:fadeIn .3s';
+  t.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 18px;border-radius:20px;font-size:.85rem;font-weight:600;z-index:999;box-shadow:0 4px 12px rgba(0,0,0,.3);animation:fadeIn .3s;max-width:90vw;text-align:center';
   document.body.appendChild(t);
   setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .3s';setTimeout(()=>t.remove(),300)},1800);
 }
 function inIframe(){try{return window.self!==window.top}catch(e){return true}}
+
+/* ============================================================
+   AUTO-NEXT / AUTO-PLAY helpers
+   ============================================================ */
+function clearAutoNext(){if(autoNextTimer){clearTimeout(autoNextTimer);autoNextTimer=null}}
+function feedbackPresent(){
+  const fb=$('#feedback-area');
+  return !!(fb && fb.innerHTML.trim().length>0);
+}
+function maybeAutoPlayListen(){
+  const ex=getCurrentExercise();
+  if(!ex || ex.type!=='listen') return;
+  if(lastAutoPlayExId===ex.id) return;
+  lastAutoPlayExId=ex.id;
+  if(!canSpeak()) return;
+  setTimeout(()=>{
+    const cur=getCurrentExercise();
+    if(cur && cur.id===ex.id && !feedbackPresent()){
+      speak(ex.listenText,null,null);
+    }
+  },500);
+}
 
 /* ============================================================
    RENDER + footer de autoría
@@ -949,6 +1083,7 @@ function authorFooter(){
   </div>`;
 }
 function render(){
+  clearAutoNext();
   const v=state.view;
   let html='';
   if(v==='dashboard') html=viewDashboard();
@@ -963,11 +1098,9 @@ function render(){
   else if(v==='onboarding') html=viewOnboarding();
   else html=viewDashboard();
   $('#app').innerHTML=html+authorFooter()+nav();
-  attachGlobalEvents();
-  if(state.view==='practice'||state.view==='review') attachPracticeEvents();
-  if(state.view==='exam') attachExamEvents();
-  if(state.view==='onboarding') attachOnboardingEvents();
+  if(state.view==='practice'||state.view==='review'||state.view==='exam') attachPracticeEvents();
   if(state.view==='settings') attachSettingsEvents();
+  maybeAutoPlayListen();
   window.scrollTo(0,0);
 }
 
@@ -977,9 +1110,9 @@ function header(){
   const prof=state.profile||{name:'Invitado',email:''};
   const lvl=getXPProgress().level;
   return `<div class="hdr">
-    <h1>🀄 PrepChina</h1>
+    <div class="brand" aria-label="PrepChina"><span class="brand-text">🐼 PrepChina</span></div>
     <div class="row">
-      <span class="streak" title="Racha: ${st} · Nivel: ${lvl}">🔥 ${st} · ⭐ ${lvl}</span>
+      <span class="streak" id="hdr-streak" title="Racha: ${st} · Nivel: ${lvl}">🔥 ${st} · ⭐ ${lvl}</span>
       <button class="avatar-btn" data-act="nav" data-view="stats" title="${escapeHtml(prof.name)}" style="background:${avatarColorFor(prof)}">${avatarInitial(prof)}</button>
       <button class="ico-btn" data-act="toggle-dark" title="Modo oscuro">${s.dark?'☀️':'🌙'}</button>
       <button class="ico-btn" data-act="nav" data-view="settings" title="Ajustes">⚙️</button>
@@ -1137,7 +1270,7 @@ function viewModule(mid){
   </div>`;
 }
 
-/* ===== REFERENCE (mejora 14) ===== */
+/* ===== REFERENCE ===== */
 function viewReference(){
   return header()+
   `<div class="card">
@@ -1171,7 +1304,7 @@ function viewReference(){
   `).join('')}`;
 }
 
-/* ===== PRACTICE ===== */
+/* ===== PRACTICE / REVIEW / EXAM views ===== */
 function viewPractice(){
   const p=state.practice;
   if(!p) return viewModules();
@@ -1180,8 +1313,8 @@ function viewPractice(){
   return header()+
   `<div class="card">
     <div class="row" style="justify-content:space-between">
-      <span class="pill">${p.index+1}/${p.pool.length}</span>
-      <span class="pill">✅ ${p.correct} · ❌ ${p.wrong}</span>
+      <span class="pill" id="sess-count">${p.index+1}/${p.pool.length}</span>
+      <span class="pill" id="sess-score">✅ ${p.correct} · ❌ ${p.wrong}</span>
     </div>
     <div class="pbar"><i style="width:${Math.round(p.index/p.pool.length*100)}%"></i></div>
   </div>
@@ -1222,8 +1355,8 @@ function viewReview(){
   return header()+
   `<div class="card">
     <div class="row" style="justify-content:space-between">
-      <span class="pill">Repaso ${p.index+1}/${p.pool.length}</span>
-      <span class="pill">✅ ${p.correct} · ❌ ${p.wrong}</span>
+      <span class="pill" id="sess-count">Repaso ${p.index+1}/${p.pool.length}</span>
+      <span class="pill" id="sess-score">✅ ${p.correct} · ❌ ${p.wrong}</span>
     </div>
     <div class="pbar"><i style="width:${Math.round(p.index/p.pool.length*100)}%"></i></div>
   </div>
@@ -1261,20 +1394,46 @@ function practiceResults(){
 }
 
 /* ===== EXERCISE RENDER ===== */
+function moduleColorFor(ex){
+  if(typeof ex==='object' && ex){
+    if(ex.color) return ex.color;
+    if(ex.modId){const m=MODULES.find(m=>m.id===ex.modId);if(m) return m.color;}
+    const m=MODULES.find(m=>m.exercises.some(e=>e.id===ex.id));
+    if(m) return m.color;
+    return '#2563eb';
+  }
+  const m=MODULES.find(m=>m.exercises.some(e=>e.id===ex));
+  return m?m.color:'#2563eb';
+}
 function renderExercise(ex){
   const typeLabels={mcq:'Opción múltiple',fill:'Completar',order:'Ordenar',translate:'Traducción',pinyin:'Pinyin',error:'Detectar error',classify:'Clasificar',match:'Emparejar',listen:'Escucha'};
+  const showPinyinBtn = ex.py && !['pinyin','listen'].includes(ex.type);
   let body='';
-  if(['mcq','fill','translate','pinyin','error','classify'].includes(ex.type)){
+  if(['mcq','fill','translate','pinyin','error','classify','listen'].includes(ex.type)){
     const qHtml=ex.q.replace(/___/g,'<span class="blank">___</span>');
     const isPy=ex.type==='pinyin';
-    body=`<div class="ex-q">${qHtml}</div><div class="ex-opts">${ex.opts.map((o,i)=>
-      `<button class="opt" data-act="answer" data-i="${i}">${i+1}. ${isPy?colorPinyin(o):escapeHtml(o)}</button>`).join('')}</div>`;
+    if(ex.type==='listen'){
+      body=`<div class="ex-q">${escapeHtml(ex.q)}</div>
+        <div class="tc mb">
+          <button class="btn btn-primary" data-act="play-listen" data-text="${escapeHtml(ex.listenText)}">🔊 Escuchar</button>
+          <div class="small muted mt" style="margin-top:6px">Puedes pulsar varias veces</div>
+        </div>
+        <div class="ex-opts">${ex.opts.map((o,i)=>
+          `<button class="opt" data-act="answer" data-i="${i}">${i+1}. ${escapeHtml(o)}</button>`).join('')}</div>
+        ${inIframe()?`<div class="small muted tc mt">⚠️ En vista previa (iframe) el audio puede no sonar. Abre el archivo en Chrome directamente.</div>`:''}`;
+    } else {
+      body=`<div class="ex-q">${qHtml}</div><div class="ex-opts">${ex.opts.map((o,i)=>
+        `<button class="opt" data-act="answer" data-i="${i}">${i+1}. ${isPy?colorPinyin(o):escapeHtml(o)}</button>`).join('')}</div>`;
+    }
   } else if(ex.type==='order'){
     body=`<div class="ex-q">${ex.q}</div>
       <div class="order-sentence" id="order-sentence"></div>
       <div class="order-pool" id="order-pool">${shuffle(ex.opts).map(w=>
         `<button class="word" data-act="order-add" data-w="${escapeHtml(w)}">${escapeHtml(w)}</button>`).join('')}</div>
-      <button class="btn btn-ghost btn-block mt" data-act="order-reset">🔄 Reiniciar</button>`;
+      <div class="row mt" style="justify-content:space-between">
+        <button class="btn btn-ghost btn-sm" data-act="order-reset">🔄 Reiniciar</button>
+        <button class="btn btn-primary btn-sm" data-act="order-check" id="order-check-btn" disabled>✅ Comprobar</button>
+      </div>`;
   } else if(ex.type==='match'){
     const left=ex.pairs.map((p,i)=>({i,text:p.l}));
     const right=shuffle(ex.pairs.map((p,i)=>({i,text:p.r})));
@@ -1285,26 +1444,19 @@ function renderExercise(ex){
         <div class="match-col" id="match-right">${right.map(r=>
           `<button class="match-item" data-act="match-right" data-i="${r.i}">${escapeHtml(r.text)}</button>`).join('')}</div>
       </div>`;
-  } else if(ex.type==='listen'){
-    body=`<div class="ex-q">${escapeHtml(ex.q)}</div>
-      <div class="tc mb">
-        <button class="btn btn-primary" data-act="play-listen" data-text="${escapeHtml(ex.listenText)}">🔊 Escuchar</button>
-        <div class="small muted mt" style="margin-top:6px">Puedes pulsar varias veces</div>
-      </div>
-      <div class="ex-opts">${ex.opts.map((o,i)=>
-        `<button class="opt" data-act="answer" data-i="${i}">${i+1}. ${escapeHtml(o)}</button>`).join('')}</div>
-      ${inIframe()?`<div class="small muted tc mt">⚠️ En vista previa (iframe) el audio puede no sonar. Abre el archivo en Chrome directamente.</div>`:''}`;
   }
   return `<div class="ex-header">
-    <span class="badge" style="background:${moduleColorFor(ex.id)}">${typeLabels[ex.type]||ex.type}</span>
-    <span class="diff">${'★'.repeat(ex.diff)}</span>
-  </div>${body}
+    <span class="badge" style="background:${moduleColorFor(ex)}">${typeLabels[ex.type]||ex.type}</span>
+    <div class="row">
+      <span class="diff">${'★'.repeat(ex.diff)}</span>
+      ${showPinyinBtn?`<button class="btn btn-sm btn-ghost" data-act="toggle-ex-pinyin" id="btn-ex-pinyin">👁️ Ver pinyin</button>`:''}
+      <button class="btn btn-sm btn-ghost" data-act="hint" id="hint-btn">💡 Pista</button>
+    </div>
+  </div>
+  <div id="hint-area"></div>
+  ${showPinyinBtn?`<div id="ex-pinyin" class="ex-pinyin-box hidden">${colorPinyin(ex.py)}</div>`:''}
+  ${body}
   <div id="feedback-area"></div>`;
-}
-function moduleColorFor(exId){
-  const m=MODULES.find(m=>m.exercises.some(e=>e.id===exId));
-  if(m) return m.color;
-  return '#2563eb';
 }
 
 /* ===== ANSWER HANDLING ===== */
@@ -1327,7 +1479,8 @@ function recordAttempt(ex,correct){
   addXP(correct?10:2);
   recordDailyStat(correct);
   updateSRS(ex.id,correct);
-  const m=MODULES.find(m=>m.exercises.some(e=>e.id===ex.id));
+  const m=MODULES.find(m=>m.exercises.some(e=>e.id===ex.id)) ||
+          (ex.modId?MODULES.find(m=>m.id===ex.modId):null);
   if(m){
     const p=modProgress(m.id);
     p.attempts++;
@@ -1336,8 +1489,20 @@ function recordAttempt(ex,correct){
   }
   if(!correct){
     const existing=state.progress.errors.find(e=>e.exId===ex.id);
-    if(existing){existing.count++;existing.lastSeen=Date.now()}
-    else{state.progress.errors.push({exId:ex.id,moduleId:m?m.id:'m1',count:1,lastSeen:Date.now()})}
+    if(existing){
+      existing.count++;
+      existing.lastSeen=Date.now();
+      existing.ex=ex;
+      existing.moduleId=m?m.id:(ex.modId||null);
+    } else {
+      state.progress.errors.push({
+        exId:ex.id,
+        moduleId:m?m.id:(ex.modId||null),
+        count:1,
+        lastSeen:Date.now(),
+        ex:ex
+      });
+    }
   } else {
     const idx=state.progress.errors.findIndex(e=>e.exId===ex.id);
     if(idx>=0){
@@ -1354,25 +1519,46 @@ function checkBadges(){
   if(state.progress.totalCorrect>=1) add('Primer acierto');
   if(state.progress.streak>=10) add('Racha x10');
   if(state.progress.totalCorrect>=100) add('100 aciertos');
+  if(MODULES.some(m=>modMastery(m.id)>=80)) add('Módulo dominado');
   if(MODULES.every(m=>modMastery(m.id)>=80)) add('Maestro de preposiciones');
   if(state.progress.exams.some(e=>e.score>=80)) add('Examen aprobado');
   saveState();
 }
+function updateLiveCounters(){
+  const s=getCurrentSession(); if(!s) return;
+  const sc=$('#sess-score'); if(sc) sc.textContent=`✅ ${s.correct} · ❌ ${s.wrong}`;
+  const hs=$('#hdr-streak');
+  if(hs){
+    const xpP=getXPProgress();
+    hs.textContent=`🔥 ${state.progress.streak} · ⭐ ${xpP.level}`;
+    hs.title=`Racha: ${state.progress.streak} · Nivel: ${xpP.level}`;
+  }
+}
 function submitAnswer(answer){
   const ex=getCurrentExercise();
   if(!ex) return;
+  if(feedbackPresent()) return;
+  if(ex.type==='order' && (!Array.isArray(answer) || answer.length!==ex.a.length)) return;
   const correct=checkAnswer(ex,answer);
   recordAttempt(ex,correct);
   const s=getCurrentSession();
-  if(correct) s.correct++; else s.wrong++;
-  $$('.opt').forEach(b=>b.disabled=true);
-  const correctIdx=getCorrectIndex(ex);
-  $$('.opt').forEach(b=>{
-    const i=parseInt(b.dataset.i);
-    if(i===correctIdx) b.classList.add('correct');
-    else if(i===answer) b.classList.add('wrong');
-  });
+  if(s){ if(correct) s.correct++; else s.wrong++; }
+  if(['mcq','fill','translate','pinyin','error','classify','listen'].includes(ex.type)){
+    $$('.opt').forEach(b=>b.disabled=true);
+    const correctIdx=getCorrectIndex(ex);
+    $$('.opt').forEach(b=>{
+      const i=parseInt(b.dataset.i);
+      if(i===correctIdx) b.classList.add('correct');
+      else if(i===answer) b.classList.add('wrong');
+    });
+  }
+  if(ex.type==='order'){
+    $$('#ex-card [data-act="order-add"], #ex-card [data-act="order-remove"], #ex-card [data-act="order-check"], #ex-card [data-act="order-reset"]').forEach(b=>b.disabled=true);
+  }
+  const hintBtn=$('#hint-btn'); if(hintBtn) hintBtn.disabled=true;
   showFeedback(ex,correct);
+  updateLiveCounters();
+  playFeedbackSound(correct);
   saveState();
 }
 function checkAnswer(ex,answer){
@@ -1400,8 +1586,17 @@ function showFeedback(ex,correct){
   </div>`;
   fb.innerHTML=html;
   if(correct) toast('✅ ¡Bien!');
+  if(correct && state.settings.autoAdvance && state.view!=='exam'){
+    clearAutoNext();
+    autoNextTimer=setTimeout(()=>{
+      autoNextTimer=null;
+      const cur=getCurrentExercise();
+      if(cur && cur.id===ex.id) nextExercise();
+    },1400);
+  }
 }
 function nextExercise(){
+  clearAutoNext();
   const s=getCurrentSession();
   if(!s) return;
   s.index++;
@@ -1409,35 +1604,65 @@ function nextExercise(){
 }
 
 /* ===== ORDER ===== */
-let orderState={selected:[]};
-function initOrder(){orderState={selected:[]};renderOrderUI()}
+let orderState={selected:[],exId:null};
+function initOrder(ex){
+  if(!ex) return;
+  if(!orderState || orderState.exId!==ex.id){
+    orderState={selected:[],exId:ex.id};
+  }
+  renderOrderUI();
+}
 function renderOrderUI(){
   const ex=getCurrentExercise();
   if(!ex||ex.type!=='order') return;
-  const sent=$('#order-sentence');const pool=$('#order-pool');
+  const sent=$('#order-sentence');
+  const pool=$('#order-pool');
   if(!sent||!pool) return;
   sent.innerHTML=orderState.selected.map((w,i)=>
     `<button class="word" data-act="order-remove" data-i="${i}">${escapeHtml(w)}</button>`).join('');
+  const counts={};
+  orderState.selected.forEach(w=>{counts[w]=(counts[w]||0)+1});
+  const seen={};
   $$('#order-pool .word').forEach(b=>{
-    b.classList.toggle('used',orderState.selected.includes(b.dataset.w));
+    const w=b.dataset.w;
+    const used=seen[w]||0;
+    const isUsed=used < (counts[w]||0);
+    b.classList.toggle('used',isUsed);
+    seen[w]=used+1;
   });
+  const btn=$('#order-check-btn');
+  if(btn){
+    const answered=feedbackPresent();
+    btn.disabled = answered || orderState.selected.length!==ex.a.length;
+  }
+}
+function submitOrder(){
+  const ex=getCurrentExercise();
+  if(!ex||ex.type!=='order') return;
+  if(feedbackPresent()) return;
+  if(orderState.selected.length!==ex.a.length){toast('Coloca todas las palabras primero');return}
+  submitAnswer(orderState.selected.slice());
 }
 
 /* ===== MATCH ===== */
 let matchState={selectedLeft:null,matched:new Set()};
-function initMatch(){matchState={selectedLeft:null,matched:new Set()};$$('.match-item').forEach(b=>b.classList.remove('selected','matched'))}
+function initMatch(){
+  matchState={selectedLeft:null,matched:new Set()};
+  $$('.match-item').forEach(b=>b.classList.remove('selected','matched'));
+}
 function handleMatchClick(side,i){
   const ex=getCurrentExercise();
   if(!ex||ex.type!=='match') return;
+  if(feedbackPresent()) return;
   const leftBtn=$$('#match-left .match-item').find(b=>parseInt(b.dataset.i)===i);
   const rightBtn=$$('#match-right .match-item').find(b=>parseInt(b.dataset.i)===i);
   if(side==='left'){
-    if(leftBtn.classList.contains('matched')) return;
+    if(!leftBtn || leftBtn.classList.contains('matched')) return;
     $$('#match-left .match-item').forEach(b=>b.classList.remove('selected'));
     leftBtn.classList.add('selected');
     matchState.selectedLeft=i;
   } else {
-    if(rightBtn.classList.contains('matched')) return;
+    if(!rightBtn || rightBtn.classList.contains('matched')) return;
     if(matchState.selectedLeft===null) return;
     if(matchState.selectedLeft===i){
       leftBtn.classList.remove('selected');leftBtn.classList.add('matched');
@@ -1455,26 +1680,61 @@ function handleMatchClick(side,i){
 function submitMatch(ok){
   const ex=getCurrentExercise();
   if(!ex) return;
+  if(feedbackPresent()) return;
   recordAttempt(ex,ok);
   const s=getCurrentSession();
-  if(ok) s.correct++; else s.wrong++;
-  showFeedback(ex,ok);saveState();
+  if(s){ if(ok) s.correct++; else s.wrong++; }
+  const hintBtn=$('#hint-btn'); if(hintBtn) hintBtn.disabled=true;
+  showFeedback(ex,ok);
+  updateLiveCounters();
+  playFeedbackSound(ok);
+  saveState();
+}
+
+/* ===== HINT ===== */
+function useHint(btnEl){
+  const ex=getCurrentExercise();
+  if(!ex) return;
+  if(feedbackPresent()) return;
+  const area=$('#hint-area');
+  if(['mcq','fill','translate','pinyin','error','classify','listen'].includes(ex.type)){
+    const wrongOpts=$$('.opt').filter(b=>!b.disabled && !b.classList.contains('hinted') && parseInt(b.dataset.i)!==ex.a);
+    if(!wrongOpts.length){toast('No hay más pistas disponibles');return}
+    const chosen=pick(wrongOpts);
+    chosen.classList.add('hinted');
+    chosen.disabled=true;
+    if(area) area.innerHTML=`<div class="hint-box">💡 Pista: una opción incorrecta ha sido descartada.</div>`;
+  } else if(ex.type==='order'){
+    let hint='💡 Pista: ';
+    if(ex.py) hint+=`Pinyin orientativo: ${colorPinyin(ex.py)}`;
+    else if(ex.tr) hint+=`Traducción: ${escapeHtml(ex.tr)}`;
+    else hint+='Empieza por el sujeto y coloca el sintagma preposicional antes del verbo.';
+    if(area) area.innerHTML=`<div class="hint-box">${hint}</div>`;
+  } else if(ex.type==='match'){
+    const hint=ex.exp?`💡 ${escapeHtml(ex.exp)}`:'💡 Observa las parejas y relaciónalas por significado.';
+    if(area) area.innerHTML=`<div class="hint-box">${hint}</div>`;
+  }
+  if(btnEl){btnEl.disabled=true;btnEl.textContent='💡 Pista usada';}
 }
 
 /* ===== REVIEW START ===== */
 function startReview(){
+  clearAutoNext();
   const errs=state.progress.errors.slice().sort((a,b)=>b.count-a.count);
   const pool=[];
   errs.forEach(e=>{const f=getExerciseById(e.exId);if(f) pool.push(f.ex)});
   if(!pool.length){toast('No hay errores para repasar');return}
+  lastAutoPlayExId=null;
   state.review={pool:shuffle(pool),index:0,correct:0,wrong:0};
   state.view='review';render();
 }
 
 /* ===== EXAM ===== */
 function startExam(){
+  clearAutoNext();
   const all=allExercises();
   let pool=shuffle(all).slice(0,20).map(x=>x.ex);
+  lastAutoPlayExId=null;
   state.exam={pool,index:0,correct:0,wrong:0,startTime:Date.now(),finished:false};
   state.view='exam';render();
 }
@@ -1496,8 +1756,8 @@ function viewExam(){
   return header()+
   `<div class="card">
     <div class="row" style="justify-content:space-between">
-      <span class="pill">Examen ${p.index+1}/${p.pool.length}</span>
-      <span class="pill">✅ ${p.correct} · ❌ ${p.wrong}</span>
+      <span class="pill" id="sess-count">Examen ${p.index+1}/${p.pool.length}</span>
+      <span class="pill" id="sess-score">✅ ${p.correct} · ❌ ${p.wrong}</span>
     </div>
     ${timerHtml}
     <div class="pbar"><i style="width:${Math.round(p.index/p.pool.length*100)}%"></i></div>
@@ -1537,7 +1797,7 @@ function examResults(){
   </div>`;
 }
 
-/* ===== STATS (mejoras 10, 11, 12) ===== */
+/* ===== STATS ===== */
 function renderLineChart(days){
   const W=320,H=140,padL=28,padR=10,padT=10,padB=24;
   const plotW=W-padL-padR;
@@ -1790,7 +2050,7 @@ function viewSettings(){
     ${profiles.length>1?`<button class="btn btn-err btn-block mt" data-act="delete-profile">🗑️ Borrar perfil actual</button>`:''}
   </div>
   <div class="card">
-    <h2>💾 Respaldo (mejora 9)</h2>
+    <h2>💾 Respaldo</h2>
     <p class="small muted">Exporta tu perfil actual como JSON o importa un archivo para crear un perfil nuevo con ese progreso.</p>
     <button class="btn btn-primary btn-block mt" data-act="export-profile">📤 Exportar perfil actual (JSON)</button>
     <input type="file" id="import-file" accept=".json,application/json" style="display:none">
@@ -1802,6 +2062,9 @@ function viewSettings(){
     <div class="set-row"><span>🇪🇸 Mostrar traducción</span><div class="switch ${s.translation?'on':''}" data-act="toggle" data-key="translation"></div></div>
     <div class="set-row"><span>🌙 Modo oscuro</span><div class="switch ${s.dark?'on':''}" data-act="toggle" data-key="dark"></div></div>
     <div class="set-row"><span>⏱ Temporizador en examen</span><div class="switch ${s.timer?'on':''}" data-act="toggle" data-key="timer"></div></div>
+    <div class="set-row"><span>🔔 Sonido al responder</span><div class="switch ${s.sound?'on':''}" data-act="toggle" data-key="sound"></div></div>
+    <div class="set-row"><span>⏭️ Auto-avance al acertar</span><div class="switch ${s.autoAdvance?'on':''}" data-act="toggle" data-key="autoAdvance"></div></div>
+    <p class="small muted">El auto-avance se aplica en práctica y repaso (no en examen).</p>
   </div>
   <div class="card">
     <h2>🗣️ Voz</h2>
@@ -1836,6 +2099,7 @@ function viewOnboarding(){
     {t:'🧠 Práctica inteligente',d:'El botón <b>Práctica inteligente</b> prioriza tus puntos débiles: ejercicios fallados, tarjetas SRS vencidas y módulos con menor dominio.'},
     {t:'🎧 Modo escucha',d:'Pulsa <b>Modo escucha</b> para entrenar el oído: se reproduce una frase china y eliges cuál has escuchado entre 4 opciones similares.'},
     {t:'🌈 Colores de tono',d:'El pinyin se colorea por tono: <span style="color:#dc2626;font-weight:700">1º rojo</span>, <span style="color:#ea580c;font-weight:700">2º naranja</span>, <span style="color:#16a34a;font-weight:700">3º verde</span>, <span style="color:#2563eb;font-weight:700">4º azul</span>, <span style="color:#64748b;font-weight:700">neutro gris</span>. Aprenderás los tonos sin darte cuenta.'},
+    {t:'💡 Pistas y pinyin',d:'Antes de responder puedes pulsar <b>💡 Pista</b> (descarta una opción incorrecta o da orientación) y <b>👁️ Ver pinyin</b> si el ejercicio lo incluye.'},
     {t:'💾 Tu progreso',d:'Todo se guarda en tu navegador. Puedes exportar/importar tu perfil como JSON en <b>Ajustes → Respaldo</b>.'},
     {t:'👤 Perfiles',d:'En <b>Ajustes → Perfil</b> puedes poner tu nombre y correo (solo local) y crear varios perfiles.'}
   ];
@@ -1856,76 +2120,188 @@ function viewOnboarding(){
 }
 
 /* ============================================================
-   EVENTS
+   DELEGATED EVENTS
    ============================================================ */
-function attachGlobalEvents(){
-  $$('[data-act="nav"]').forEach(b=>b.addEventListener('click',()=>{
-    const v=b.dataset.view;
-    if(v==='module'){state.currentModule=b.dataset.mod;state.progress.lastModule=b.dataset.mod;saveState()}
-    state.view=v;state.practice=null;state.exam=null;state.review=null;
-    if(v==='settings') loadVoices();
-    render();
-  }));
-  $$('[data-act="toggle-dark"]').forEach(b=>b.addEventListener('click',()=>{
-    state.settings.dark=!state.settings.dark;applyTheme();saveState();render();
-  }));
-  $$('[data-act="speak"]').forEach(b=>b.addEventListener('click',()=>{
-    const text=b.dataset.text;
-    const row=b.closest('.cheat-row');
-    const container=row?row.querySelector('.zh-text'):null;
-    speak(text,container,b);
-  }));
-  $$('[data-act="play-listen"]').forEach(b=>b.addEventListener('click',()=>{
-    speak(b.dataset.text,null,b);
-  }));
-  $$('[data-act="start-practice"]').forEach(b=>b.addEventListener('click',()=>startPractice(b.dataset.mod)));
-  $$('[data-act="start-adaptive"]').forEach(b=>b.addEventListener('click',startAdaptivePractice));
-  $$('[data-act="start-listen"]').forEach(b=>b.addEventListener('click',startListenPractice));
-  $$('[data-act="start-review"]').forEach(b=>b.addEventListener('click',startReview));
-  $$('[data-act="start-exam"]').forEach(b=>b.addEventListener('click',startExam));
-  $$('[data-act="reset-progress"]').forEach(b=>b.addEventListener('click',()=>{
-    if(confirm('¿Seguro que quieres borrar todo tu progreso?')){
-      const wasOnboarded=state.progress.onboarded;
-      const def=defaultState();
-      state.progress=def.progress;
-      state.progress.onboarded=wasOnboarded;
-      state.settings=def.settings;
-      saveState();applyTheme();render();toast('Progreso reiniciado');
+function handleDelegatedClick(e){
+  const el=e.target.closest('[data-act]');
+  if(!el) return;
+  if(el.disabled) return;
+  const act=el.dataset.act;
+  switch(act){
+    case 'nav': {
+      const v=el.dataset.view;
+      if(v==='module'){
+        state.currentModule=el.dataset.mod;
+        state.progress.lastModule=el.dataset.mod;
+        saveState();
+      }
+      state.view=v;state.practice=null;state.exam=null;state.review=null;
+      if(v==='settings') loadVoices();
+      render();
+      break;
     }
-  }));
-  $$('[data-act="answer"]').forEach(b=>b.addEventListener('click',()=>submitAnswer(parseInt(b.dataset.i))));
-  $$('[data-act="next-ex"]').forEach(b=>b.addEventListener('click',nextExercise));
-  $$('[data-act="order-add"]').forEach(b=>b.addEventListener('click',()=>{
-    orderState.selected.push(b.dataset.w);renderOrderUI();
-  }));
-  $$('[data-act="order-remove"]').forEach(b=>b.addEventListener('click',()=>{
-    orderState.selected.splice(parseInt(b.dataset.i),1);renderOrderUI();
-  }));
-  $$('[data-act="order-reset"]').forEach(b=>b.addEventListener('click',()=>{orderState.selected=[];renderOrderUI()}));
-  $$('[data-act="match-left"]').forEach(b=>b.addEventListener('click',()=>handleMatchClick('left',parseInt(b.dataset.i))));
-  $$('[data-act="match-right"]').forEach(b=>b.addEventListener('click',()=>handleMatchClick('right',parseInt(b.dataset.i))));
-  $$('[data-act="chart-days"]').forEach(b=>b.addEventListener('click',()=>{
-    statsChartDays=parseInt(b.dataset.d)||7;render();
-  }));
+    case 'toggle-dark':
+      state.settings.dark=!state.settings.dark;
+      applyTheme();saveState();render();
+      break;
+    case 'speak': {
+      const row=el.closest('.cheat-row');
+      const container=row?row.querySelector('.zh-text'):null;
+      speak(el.dataset.text,container,el);
+      break;
+    }
+    case 'play-listen':
+      speak(el.dataset.text,null,el);
+      break;
+    case 'start-practice':
+      startPractice(el.dataset.mod);
+      break;
+    case 'start-adaptive':
+      startAdaptivePractice();
+      break;
+    case 'start-listen':
+      startListenPractice();
+      break;
+    case 'start-review':
+      startReview();
+      break;
+    case 'start-exam':
+      startExam();
+      break;
+    case 'reset-progress':
+      if(confirm('¿Seguro que quieres borrar todo tu progreso?')){
+        const wasOnboarded=state.progress.onboarded;
+        const def=defaultState();
+        state.progress=def.progress;
+        state.progress.onboarded=wasOnboarded;
+        state.settings=def.settings;
+        applyTheme();saveState();render();toast('Progreso reiniciado');
+      }
+      break;
+    case 'answer':
+      submitAnswer(parseInt(el.dataset.i));
+      break;
+    case 'next-ex':
+      nextExercise();
+      break;
+    case 'order-add': {
+      const ex=getCurrentExercise();
+      if(!ex||ex.type!=='order'||feedbackPresent()) return;
+      orderState.selected.push(el.dataset.w);
+      renderOrderUI();
+      break;
+    }
+    case 'order-remove': {
+      const ex=getCurrentExercise();
+      if(!ex||ex.type!=='order'||feedbackPresent()) return;
+      orderState.selected.splice(parseInt(el.dataset.i),1);
+      renderOrderUI();
+      break;
+    }
+    case 'order-reset': {
+      const ex=getCurrentExercise();
+      if(!ex||ex.type!=='order'||feedbackPresent()) return;
+      orderState.selected=[];
+      renderOrderUI();
+      break;
+    }
+    case 'order-check':
+      submitOrder();
+      break;
+    case 'match-left':
+      handleMatchClick('left',parseInt(el.dataset.i));
+      break;
+    case 'match-right':
+      handleMatchClick('right',parseInt(el.dataset.i));
+      break;
+    case 'hint':
+      useHint(el);
+      break;
+    case 'toggle-ex-pinyin': {
+      const box=$('#ex-pinyin');
+      if(box){
+        const hidden=box.classList.toggle('hidden');
+        el.textContent=hidden?'👁️ Ver pinyin':'🙈 Ocultar pinyin';
+      }
+      break;
+    }
+    case 'toggle': {
+      const k=el.dataset.key;
+      state.settings[k]=!state.settings[k];
+      applyTheme();saveState();render();
+      break;
+    }
+    case 'refresh-voices':
+      if(canSpeak()){
+        availableVoices=window.speechSynthesis.getVoices()||[];
+        render();toast('Voces actualizadas');
+      }
+      break;
+    case 'test-voice': {
+      const sample=$('#voice-sample-text');
+      speak('你好，欢迎学习中文。',sample,el);
+      break;
+    }
+    case 'save-profile': {
+      const name=$('#profile-name')?.value.trim()||'Invitado';
+      const email=$('#profile-email')?.value.trim()||'';
+      state.profile={name,email};
+      saveState();render();toast('Perfil guardado');
+      break;
+    }
+    case 'switch-profile': {
+      const sel=$('#profile-select');
+      if(sel) switchProfile(sel.value);
+      break;
+    }
+    case 'create-profile': {
+      const name=$('#new-profile-name')?.value.trim()||'Usuario';
+      const email=$('#new-profile-email')?.value.trim()||'';
+      createProfile(name,email);toast('Perfil creado');
+      break;
+    }
+    case 'delete-profile':
+      if(confirm('¿Borrar este perfil y su progreso?')) deleteProfile(appData.currentProfileId);
+      break;
+    case 'export-profile':
+      exportProfile();
+      break;
+    case 'import-profile': {
+      const input=$('#import-file');
+      if(input) input.click();
+      break;
+    }
+    case 'chart-days':
+      statsChartDays=parseInt(el.dataset.d)||7;
+      render();
+      break;
+    case 'ob-next':
+      obStep++;
+      if(obStep>=8){
+        obStep=0;
+        state.progress.onboarded=true;
+        saveState();
+        state.view='modules';
+        render();
+        return;
+      }
+      render();
+      break;
+    case 'ob-prev':
+      obStep=Math.max(0,obStep-1);
+      render();
+      break;
+    default:
+      break;
+  }
 }
 function attachPracticeEvents(){
   const ex=getCurrentExercise();
   if(!ex) return;
-  if(ex.type==='order') initOrder();
-  if(ex.type==='match') initMatch();
-}
-function attachExamEvents(){
-  const ex=getCurrentExercise();
-  if(!ex) return;
-  if(ex.type==='order') initOrder();
+  if(ex.type==='order') initOrder(ex);
   if(ex.type==='match') initMatch();
 }
 function attachSettingsEvents(){
-  $$('[data-act="toggle"]').forEach(b=>b.addEventListener('click',()=>{
-    const k=b.dataset.key;
-    state.settings[k]=!state.settings[k];
-    applyTheme();saveState();render();
-  }));
   const voiceSelect=$('#voice-select');
   if(voiceSelect) voiceSelect.addEventListener('change',e=>{
     state.settings.voiceURI=e.target.value||null;
@@ -1939,52 +2315,12 @@ function attachSettingsEvents(){
     if(label) label.textContent=v.toFixed(2);
     saveState();
   });
-  $$('[data-act="refresh-voices"]').forEach(b=>b.addEventListener('click',()=>{
-    if(canSpeak()){
-      availableVoices=window.speechSynthesis.getVoices()||[];
-      render();toast('Voces actualizadas');
-    }
-  }));
-  $$('[data-act="test-voice"]').forEach(b=>b.addEventListener('click',()=>{
-    const sample=$('#voice-sample-text');
-    speak('你好，欢迎学习中文。',sample,b);
-  }));
-  $$('[data-act="save-profile"]').forEach(b=>b.addEventListener('click',()=>{
-    const name=$('#profile-name')?.value.trim()||'Invitado';
-    const email=$('#profile-email')?.value.trim()||'';
-    state.profile={name,email};
-    saveState();render();toast('Perfil guardado');
-  }));
-  $$('[data-act="switch-profile"]').forEach(b=>b.addEventListener('click',()=>{
-    const sel=$('#profile-select');
-    if(sel) switchProfile(sel.value);
-  }));
-  $$('[data-act="create-profile"]').forEach(b=>b.addEventListener('click',()=>{
-    const name=$('#new-profile-name')?.value.trim()||'Usuario';
-    const email=$('#new-profile-email')?.value.trim()||'';
-    createProfile(name,email);toast('Perfil creado');
-  }));
-  $$('[data-act="delete-profile"]').forEach(b=>b.addEventListener('click',()=>{
-    if(confirm('¿Borrar este perfil y su progreso?')) deleteProfile(appData.currentProfileId);
-  }));
-  $$('[data-act="export-profile"]').forEach(b=>b.addEventListener('click',exportProfile));
-  $$('[data-act="import-profile"]').forEach(b=>b.addEventListener('click',()=>{
-    const input=$('#import-file');
-    if(input) input.click();
-  }));
   const importInput=$('#import-file');
   if(importInput) importInput.addEventListener('change',e=>{
     const f=e.target.files[0];
     if(f) importProfile(f);
+    importInput.value='';
   });
-}
-function attachOnboardingEvents(){
-  $$('[data-act="ob-next"]').forEach(b=>b.addEventListener('click',()=>{
-    obStep++;
-    if(obStep>=7){obStep=0;state.progress.onboarded=true;saveState();state.view='modules';render();return}
-    render();
-  }));
-  $$('[data-act="ob-prev"]').forEach(b=>b.addEventListener('click',()=>{obStep=Math.max(0,obStep-1);render()}));
 }
 
 /* ===== PROFILE ACTIONS ===== */
@@ -2024,16 +2360,22 @@ function importProfile(file){
   reader.onload=e=>{
     try{
       const data=JSON.parse(e.target.result);
-      if(!data.profile) throw new Error('Formato inválido: falta profile');
+      if(!data || !data.profile) throw new Error('Formato inválido: falta profile');
+      const incoming=data.profile;
+      const name=(incoming.profile && incoming.profile.name)||'Importado';
+      const email=(incoming.profile && incoming.profile.email)||'';
+      if(!confirm(`Se creará un perfil NUEVO con los datos importados de "${name}"${email?' ('+email+')':''}. No se sobrescribirá el perfil actual. ¿Continuar?`)) return;
       const id='p_'+Date.now();
-      const np=Object.assign(defaultState(),data.profile);
-      np.progress=ensureProgress(np.progress||{});
+      const np=Object.assign(defaultState(),incoming);
+      np.profile={name,email};
+      const baseProgress=defaultState().progress;
+      np.progress=ensureProgress(Object.assign({},baseProgress,np.progress||{}));
+      np.progress.onboarded=true;
       np.settings=Object.assign(defaultState().settings,np.settings||{});
       appData.profiles[id]=np;
       appData.currentProfileId=id;
       loadCurrentProfile();applyTheme();
-      state.view='settings';render();
-      toast('📥 Perfil importado');
+      state.view='settings';render();toast('📥 Perfil importado');
     } catch(err){
       toast('Error al importar: '+err.message);
     }
@@ -2041,23 +2383,23 @@ function importProfile(file){
   reader.readAsText(file);
 }
 
-/* ===== START PRACTICE ===== */
+/* ===== START PRACTICE / ADAPTIVE / LISTEN ===== */
 function startPractice(mid){
+  clearAutoNext();
   const mod=MODULES.find(m=>m.id===mid);
   if(!mod) return;
   let pool=[...mod.exercises];
   for(let i=0;i<6;i++){
     const g=generateForModule(mid);
-    if(g) pool.push(g);
+    if(g){g.modId=mid;registerExercise(g);pool.push(g);}
   }
   pool=shuffle(pool);
+  lastAutoPlayExId=null;
   state.practice={moduleId:mid,pool,index:0,correct:0,wrong:0};
   state.view='practice';
   state.progress.lastModule=mid;
   saveState();render();
 }
-
-/* ===== ADAPTIVE PRACTICE (mejora 3) ===== */
 function weightedPickModule(weights){
   const total=weights.reduce((s,w)=>s+w.weight,0);
   if(total<=0) return weights[0];
@@ -2066,11 +2408,15 @@ function weightedPickModule(weights){
   return weights[weights.length-1];
 }
 function startAdaptivePractice(){
+  clearAutoNext();
   const errors=(state.progress.errors||[]).slice().sort((a,b)=>b.count-a.count);
   const failedExs=[];
   errors.forEach(e=>{
     const f=getExerciseById(e.exId);
-    if(f&&!failedExs.find(x=>x.id===f.ex.id)) failedExs.push(f.ex);
+    if(f&&!failedExs.find(x=>x.id===f.ex.id)){
+      registerExercise(f.ex);
+      failedExs.push(f.ex);
+    }
   });
   const due=getDueExercises();
   const weights=MODULES.map(m=>{
@@ -2101,15 +2447,17 @@ function startAdaptivePractice(){
     pool.push(ex);usedIds.add(ex.id);
   }
   if(pool.length===0){toast('No hay ejercicios disponibles');return}
+  lastAutoPlayExId=null;
   state.practice={moduleId:'adaptive',mode:'adaptive',pool:shuffle(pool),index:0,correct:0,wrong:0};
   state.view='practice';render();
   toast(`🧠 Práctica inteligente: ${pool.length} ejercicios`);
 }
-
-/* ===== LISTEN MODE (mejora 7) ===== */
 function startListenPractice(){
+  clearAutoNext();
   const pool=generateListenExercises(10);
   if(pool.length===0){toast('No hay frases disponibles');return}
+  pool.forEach(ex=>{ex.modId='listen';ex.color='#0891b2';registerExercise(ex)});
+  lastAutoPlayExId=null;
   state.practice={moduleId:'listen',mode:'listen',pool,index:0,correct:0,wrong:0};
   state.view='practice';render();
 }
@@ -2120,6 +2468,7 @@ function startListenPractice(){
 function init(){
   loadAppData();
   loadVoices();
+  document.addEventListener('click',handleDelegatedClick);
   if(!state.progress.onboarded){state.view='onboarding'}
   else{state.view='dashboard'}
   applyTheme();
